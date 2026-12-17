@@ -19,23 +19,21 @@ resultats/     résultats des inférences déjà faites (01 à 07)
 
 ## Installation
 
-Il faut [uv](https://docs.astral.sh/uv/) et un GPU NVIDIA avec CUDA.
+Il faut Python 3.12, [uv](https://docs.astral.sh/uv/) et un GPU NVIDIA (PyTorch CUDA 12.6).
+
+L'environnement est commun avec `We_are_geanies_rendu`. Il est décrit par `pyproject.toml` et `uv.lock`, dans le dossier parent, et `uv run` le trouve automatiquement depuis ce dossier.
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh   # installe uv, s'il n'est pas déjà là
-cd <dossier du projet>
-uv venv --python 3.12                    # crée l'environnement .venv
-uv pip install -r requirements.txt       # installe les dépendances (PyTorch avec CUDA)
-source .venv/bin/activate
-export PYTHONPATH=.                      # toutes les commandes se lancent depuis le dossier du projet
+uv sync                  # une seule fois : crée le .venv du dossier parent
+export PYTHONPATH=.      # dans chaque nouveau terminal ; toutes les commandes se lancent depuis ce dossier
 ```
 
-Si la version de PyTorch installée ne correspond pas à votre version de CUDA, l'installer depuis l'index adapté. Exemple : `uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`.
+Pour ajouter une dépendance : `uv add <paquet>`.
 
 ## 1. Jeu de démo (temps réel)
 
 ```bash
-python scripts/play_enduro.py
+uv run python scripts/play_enduro.py
 ```
 
 | Touche | Action |
@@ -63,13 +61,13 @@ DYN=checkpoints/dynamique_v3/dynamics_step_15000
 
 | But | Commande |
 |---|---|
-| Précision sur 10 pas et effet du volant | `CTX=3 NSTEPS=4 python inference/eval_steer.py $TOK $DYN sortie/eval` |
-| Les 9 commandes du jeu tenues 20 pas | `NSTEPS=4 python inference/per_action.py $TOK $DYN 3 sortie/actions` |
-| GIF de démonstration | `python inference/demo_video.py $TOK $DYN sortie/demo` |
-| Comparaison v1 / v3 contre le vrai jeu | `NSTEPS=4 python inference/compare_models.py sortie/comparatif` |
-| Attaque adverse PGD sur le contexte | `python inference/attack_pgd_context.py sortie/pgd` (≈ 18 min) |
-| Cartes d'attribution | `python inference/attribution_maps.py sortie/attribution` |
-| Traçage causal par bloc | `python inference/causal_tracing.py sortie/tracage` |
+| Précision sur 10 pas et effet du volant | `CTX=3 NSTEPS=4 uv run python inference/eval_steer.py $TOK $DYN sortie/eval` |
+| Les 9 commandes du jeu tenues 20 pas | `NSTEPS=4 uv run python inference/per_action.py $TOK $DYN 3 sortie/actions` |
+| GIF de démonstration | `uv run python inference/demo_video.py $TOK $DYN sortie/demo` |
+| Comparaison v1 / v3 contre le vrai jeu | `NSTEPS=4 uv run python inference/compare_models.py sortie/comparatif` |
+| Attaque adverse PGD sur le contexte | `uv run python inference/attack_pgd_context.py sortie/pgd` (≈ 18 min) |
+| Cartes d'attribution | `uv run python inference/attribution_maps.py sortie/attribution` |
+| Traçage causal par bloc | `uv run python inference/causal_tracing.py sortie/tracage` |
 
 ## 3. Réentraîner
 
@@ -80,7 +78,7 @@ Les modèles fournis suffisent pour le jeu et les inférences. Réentraîner se 
 - Avec la graine 1, on retrouve normalement les données qui ont servi aux modèles fournis.
 
 ```bash
-python scripts/generate_enduro.py --out data/enduro_frames.h5 --frames 500000 --seed 1
+uv run python scripts/generate_enduro.py --out data/enduro_frames.h5 --frames 500000 --seed 1
 ```
 
 Le fichier de test `data/enduro_test.h5` est fourni. Il a été produit avec `--frames 5000 --seed 777`.
@@ -88,14 +86,14 @@ Le fichier de test `data/enduro_test.h5` est fourni. Il a été produit avec `--
 **b) Tokenizer** (10 000 pas) :
 
 ```bash
-NG_RUN_ROOT_DIR=results/tokenizer python scripts/train_video_tokenizer.py -- dataset=ENDURO preload_ratio=1 \
+NG_RUN_ROOT_DIR=results/tokenizer uv run python scripts/train_video_tokenizer.py -- dataset=ENDURO preload_ratio=1 \
   device=cuda amp=true tf32=true compile=false use_wandb=false n_updates=10001 log_interval=1000
 ```
 
 **c) Dynamique** (recette de v3 : contexte 8 avec bruit de contexte, 42 500 pas) :
 
 ```bash
-NG_RUN_ROOT_DIR=results/dynamique python scripts/train_dynamics.py -- dataset=ENDURO preload_ratio=1 device=cuda \
+NG_RUN_ROOT_DIR=results/dynamique uv run python scripts/train_dynamics.py -- dataset=ENDURO preload_ratio=1 device=cuda \
   amp=true tf32=true compile=false use_wandb=false true_actions=true n_actions=8 context_length=8 context_noise=0.2 \
   video_tokenizer_path=checkpoints/tokenizer/video_tokenizer_step_10000 \
   embed_dim=128 hidden_dim=512 num_blocks=8 batch_size_per_gpu=64 gradient_accumulation_steps=2 \
