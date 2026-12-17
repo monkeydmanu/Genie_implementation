@@ -1,0 +1,34 @@
+[project]
+name = "we-are-geanies"
+version = "0.1.0"
+description = "Réimplémentation de Genie sur une RTX 3060 Ti"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.5",
+    "numpy",
+    "h5py",
+    "einops",
+    "matplotlib",
+    "tqdm",
+    "gymnasium[atari]",
+    "ale-py",
+    "triton-windows>=3.9.0.post30 ; sys_platform == 'win32'",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+# PyTorch compilé pour CUDA 12.6 (sinon PyPI donne la version CPU sous Windows)
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
