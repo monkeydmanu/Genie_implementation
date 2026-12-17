@@ -1,0 +1,48 @@
+=== TEMP=0 NSTEPS=10
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0104
+                commandes mélangées 0.0161
+volant gauche    : décalage des lignes de route après 10 pas +7.06 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +0.82 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.27 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_0_10/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)
+=== TEMP=0 NSTEPS=25
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0107
+                commandes mélangées 0.0157
+volant gauche    : décalage des lignes de route après 10 pas +7.19 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +0.49 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.35 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_0_25/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)
+=== TEMP=0.5 NSTEPS=10
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0106
+                commandes mélangées 0.0162
+volant gauche    : décalage des lignes de route après 10 pas +7.52 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +0.54 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.55 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_0.5_10/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)
+=== TEMP=0.5 NSTEPS=25
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0105
+                commandes mélangées 0.0156
+volant gauche    : décalage des lignes de route après 10 pas +7.14 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +0.19 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.40 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_0.5_25/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)
+=== TEMP=1.0 NSTEPS=10
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0122
+                commandes mélangées 0.0172
+volant gauche    : décalage des lignes de route après 10 pas +7.31 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +1.14 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.69 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_1.0_10/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)
+=== TEMP=1.0 NSTEPS=25
+MSE sur 10 pas  image figée 0.0176
+                vraies commandes 0.0109
+                commandes mélangées 0.0168
+volant gauche    : décalage des lignes de route après 10 pas +6.98 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant tout droit: décalage des lignes de route après 10 pas +0.76 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+volant droite    : décalage des lignes de route après 10 pas -5.87 px (vrai jeu: gauche ~ +0,6/pas, droite ~ -0,65/pas)
+grille /tmp/claude-1000/s/277596758188/scratchpad/sweep_1.0_25/volant.png : colonnes = dernière image réelle | gauche | tout droit | droite (après 10 pas)

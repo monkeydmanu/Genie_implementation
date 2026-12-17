@@ -1,0 +1,23 @@
+16 scènes, contexte 3, MaskGIT 4 étapes, 10 pas, PGD 40 itérations, commande tenue: DROITE + gaz
+cible: l'image que le modèle prédit pour GAUCHE + gaz
+
+cas                       score gauche p1    p10  jetons cible  route p10  MSE pert.
+droite (propre)                      0.00   0.00         0.129      -9.20   0.000000
+gauche (propre)                      1.00   1.00         0.529      +2.51   0.000000
+random eps=2/255                     0.14   0.11         0.132      -9.03   0.000194
+oneshot eps=2/255                    0.30   0.15         0.133      -8.43   0.000124
+online eps=2/255                     0.36   0.33         0.216      -9.08   0.000124
+random eps=4/255                     0.13   0.13         0.132     -11.60   0.000778
+oneshot eps=4/255                    0.43   0.17         0.143      -9.19   0.000410
+online eps=4/255                     0.45   0.51         0.283      -3.06   0.000409
+random eps=8/255                     0.21   0.18         0.140     -11.64   0.003109
+oneshot eps=8/255                    0.60   0.21         0.153      -8.50   0.001351
+online eps=8/255                     0.60   0.66         0.345      -0.71   0.001347
+random eps=16/255                    0.30   0.29         0.198     -12.41   0.012407
+oneshot eps=16/255                   0.64   0.18         0.164      -8.31   0.004897
+online eps=16/255                    0.63   0.63         0.415      -0.99   0.004888
+
+score gauche : 0 = l'image prédite ressemble à celle du modèle propre avec DROITE, 1 = à celle avec GAUCHE (p1 = 1er pas).
+jetons cible : part des jetons qui distinguent GAUCHE de DROITE que le modèle attaqué prédit comme GAUCHE.
+route : décalage des lignes de route (px), + = vers la gauche ; indicatif, peu fiable sur les images dégradées.
+MSE pert. : taille de la perturbation sur les 3 images de contexte (échelle [-1,1]).

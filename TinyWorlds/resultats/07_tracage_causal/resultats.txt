@@ -1,0 +1,33 @@
+16 scènes, S droite 3.92, S gauche -3.68  (effet 0 = reste DROITE, 1 = devient GAUCHE)
+
+1. greffe de la commande GAUCHE (le reste reçoit DROITE)
+   bloc   bloc entier   spatial  temporel   FFN    | seul bloc à recevoir DROITE: part de DROITE conservée
+      1        -0.01     -0.01     0.01   -0.00    | 0.29
+      2         0.34      0.04     0.02   -0.01    | 0.70
+      3         0.01      0.03    -0.03    0.02    | 0.09
+      4         0.11      0.12     0.02   -0.02    | 0.05
+      5         0.09      0.07     0.01    0.00    | 0.04
+      6         0.03      0.02     0.00    0.00    | 0.02
+      7         0.00     -0.00     0.00   -0.00    | 0.02
+      8         0.00      0.00    -0.01    0.01    | -0.00
+
+2. sortie du bloc k (image prédite) remplacée par celle de l'exécution GAUCHE, par région
+   région                       part des jetons  b1     b2     b3     b4     b5     b6     b7     b8    
+   tout                                   1.00    -0.01   0.73   0.86   0.91   0.96   0.98   1.00   1.00
+   horizon (3 rangées)                    0.19     0.00   0.01   0.02   0.05   0.08   0.16   0.19   0.18
+   bas / voiture (3 rangées)              0.19    -0.02   0.38   0.40   0.27   0.29   0.29   0.28   0.27
+   lignes de route                        0.09     0.00   0.08   0.11   0.15   0.25   0.32   0.33   0.32
+   reste (herbe/neige)                    0.53     0.01   0.04   0.07   0.11   0.19   0.23   0.22   0.23
+
+3. attaque PGD eps 8/255 sur le contexte: effet 0.68 (jetons de contexte changés: 72.9 %)
+   bloc   part de l'effet de l'attaque déjà présente dans l'image prédite | écart relatif activations: image prédite / contexte
+      1         0.00                                                    | 0.01 / 0.30
+      2         0.11                                                    | 0.11 / 0.35
+      3         0.26                                                    | 0.15 / 0.36
+      4         0.85                                                    | 0.17 / 0.36
+      5         0.94                                                    | 0.21 / 0.37
+      6         0.97                                                    | 0.23 / 0.37
+      7         1.00                                                    | 0.26 / 0.33
+      8         1.00                                                    | 0.32 / 0.40
+
+Contrôle tokenizer (16 images, bruit aléatoire ±eps arrondi 8 bits) : jetons changés 14.1 % (1/255), 25.0 % (2), 43.7 % (4), 67.1 % (8).
