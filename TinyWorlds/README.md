@@ -19,14 +19,18 @@ resultats/     résultats des inférences déjà faites (01 à 07)
 
 ## Installation
 
-Il faut Python ≥ 3.10 et un GPU NVIDIA avec CUDA.
+Il faut [uv](https://docs.astral.sh/uv/) et un GPU NVIDIA avec CUDA.
 
 ```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh   # installe uv, s'il n'est pas déjà là
 cd <dossier du projet>
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt   # installer PyTorch avec CUDA selon pytorch.org si besoin
-export PYTHONPATH=.               # toutes les commandes se lancent depuis le dossier du projet
+uv venv --python 3.12                    # crée l'environnement .venv
+uv pip install -r requirements.txt       # installe les dépendances (PyTorch avec CUDA)
+source .venv/bin/activate
+export PYTHONPATH=.                      # toutes les commandes se lancent depuis le dossier du projet
 ```
+
+Si la version de PyTorch installée ne correspond pas à votre version de CUDA, l'installer depuis l'index adapté. Exemple : `uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`.
 
 ## 1. Jeu de démo (temps réel)
 
@@ -118,3 +122,5 @@ NG_RUN_ROOT_DIR=results/dynamique python scripts/train_dynamics.py -- dataset=EN
 | `07_tracage_causal` | Le volant est lu surtout par le bloc 2 ; l'attaque atteint la prédiction au bloc 4. Le tokenizer change 67 % des jetons sous un bruit de ±8/255. |
 
 Chaque dossier contient un `resultats.txt` ou un fichier texte de tests, et les images correspondantes. Les grilles « volant » montrent dans l'ordre : dernière image réelle, gauche, tout droit, droite.
+
+La majorité des scripts ont été développés à l'aide de Claude Opus 5.5.
