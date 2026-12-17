@@ -12,7 +12,7 @@ Le meilleur modèle est `checkpoints/dynamique_v3`.
 scripts/       jeu de démo, génération des données, entraînement
 inference/     évaluations, comparaisons, attaque adverse, attribution, traçage causal
 models/ utils/ datasets/ configs/   code du modèle
-data/          enduro_frames.h5 (500 000 images d'entraînement), enduro_test.h5 (5 000 images de test)
+data/          enduro_test.h5 (5 000 images de test, utilisées par le jeu et les inférences)
 checkpoints/   tokenizer + modèles de dynamique v1, v2, v3
 resultats/     résultats des inférences déjà faites (01 à 07)
 ```
@@ -22,10 +22,10 @@ resultats/     résultats des inférences déjà faites (01 à 07)
 Il faut Python ≥ 3.10 et un GPU NVIDIA avec CUDA.
 
 ```bash
-cd RENDU
+cd <dossier du projet>
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # installer PyTorch avec CUDA selon pytorch.org si besoin
-export PYTHONPATH=.               # toutes les commandes se lancent depuis RENDU
+export PYTHONPATH=.               # toutes les commandes se lancent depuis le dossier du projet
 ```
 
 ## 1. Jeu de démo (temps réel)
@@ -69,14 +69,17 @@ DYN=checkpoints/dynamique_v3/dynamics_step_15000
 
 ## 3. Réentraîner
 
-Les réglages ci-dessous sont ceux qui ont servi à entraîner les modèles fournis.
+Les modèles fournis suffisent pour le jeu et les inférences. Réentraîner se fait en 3 étapes, depuis le dossier du projet, avec les réglages qui ont servi aux modèles fournis.
 
-**a) Données.** Elles sont déjà fournies. Pour les régénérer avec le vrai jeu (politique aléatoire, actions enregistrées) :
+**a) Générer les données d'entraînement** (obligatoire : elles ne sont pas fournies, car elles pèsent 580 Mo).
+- Le script joue au vrai jeu Enduro avec une politique aléatoire et enregistre chaque image (64×64) avec la commande jouée.
+- Avec la graine 1, on retrouve normalement les données qui ont servi aux modèles fournis.
 
 ```bash
 python scripts/generate_enduro.py --out data/enduro_frames.h5 --frames 500000 --seed 1
-python scripts/generate_enduro.py --out data/enduro_test.h5 --frames 5000 --seed 777
 ```
+
+Le fichier de test `data/enduro_test.h5` est fourni. Il a été produit avec `--frames 5000 --seed 777`.
 
 **b) Tokenizer** (10 000 pas) :
 
@@ -95,9 +98,10 @@ NG_RUN_ROOT_DIR=results/dynamique python scripts/train_dynamics.py -- dataset=EN
   learning_rate=0.0005 n_updates=42501 log_interval=2500
 ```
 
-- Pour reprendre un entraînement : ajouter `checkpoint=<dossier du checkpoint>`.
-- Les checkpoints sont écrits dans `results/<run>/.../checkpoints/`. On les utilise ensuite avec `--dynamics` (jeu) ou `$DYN` (inférences).
-
+- Les checkpoints sont écrits dans `results/tokenizer/video_tokenizer/checkpoints/` et `results/dynamique/dynamics/checkpoints/`.
+- Le tokenizer entraîné en b) remplace celui fourni : mettre son chemin dans `video_tokenizer_path=` de l'étape c), et dans `--tokenizer` du jeu ou `$TOK` des inférences.
+- On utilise le nouveau modèle de dynamique avec `--dynamics` (jeu) ou `$DYN` (inférences).
+- Pour reprendre un entraînement interrompu : ajouter `checkpoint=<dossier du checkpoint>`.
 - Sur un GPU sans bfloat16 (antérieur à la génération Ampere), remplacer `amp=true tf32=true` par `amp=false tf32=false`.
 - Si la mémoire manque, réduire `batch_size_per_gpu` (en augmentant `gradient_accumulation_steps` d'autant) ou `preload_ratio` (fraction des données chargées en RAM).
 
